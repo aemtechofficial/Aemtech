@@ -968,7 +968,8 @@ export default function App() {
 
                   {/* CTAs */}
                   <div className="fc-actions-new">
-                    <a className="btn btn-gold" href="/contact" onClick={e => { e.preventDefault(); goTo('contact'); }}>Work With Me <span>→</span></a>
+                    <a className="btn btn-gold" href="/fawaz-faisal">Fawaz Faisal, Founder of AEMTECH <span>→</span></a>
+                    <a className="btn btn-outline" href="/contact" onClick={e => { e.preventDefault(); goTo('contact'); }}>Work With Me</a>
                     <a className="btn btn-outline" href="https://wa.me/923310009519" target="_blank" rel="noopener noreferrer">WhatsApp <span><Icon name="💬" size={16} /></span></a>
                   </div>
 
@@ -1194,8 +1195,8 @@ export default function App() {
             <div className="socials">
               <a href="https://wa.me/923310009519" target="_blank" rel="noopener noreferrer" aria-label="AEMTECH on WhatsApp"><span>wa</span></a>
               <a href="mailto:aemtechofficial@gmail.com" aria-label="Email AEMTECH"><span>mail</span></a>
-              <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="AEMTECH on Instagram"><span>ig</span></a>
-              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="AEMTECH on LinkedIn"><span>in</span></a>
+              <a href="https://www.instagram.com/aemtech_official" target="_blank" rel="noopener noreferrer" aria-label="AEMTECH on Instagram"><span>ig</span></a>
+              <a href="https://www.linkedin.com/in/fawazfaisal" target="_blank" rel="noopener noreferrer" aria-label="Fawaz Faisal on LinkedIn"><span>in</span></a>
               <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="AEMTECH on Facebook"><span>f</span></a>
               <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="AEMTECH on X"><span>x</span></a>
             </div>
@@ -1208,6 +1209,7 @@ export default function App() {
             <a href="/portfolio" onClick={e => { e.preventDefault(); goTo('portfolio'); }}>Portfolio</a>
             <a href="/blog" onClick={e => { e.preventDefault(); goTo('blog'); }}>Blog</a>
             <a href="/contact" onClick={e => { e.preventDefault(); goTo('contact'); }}>Contact</a>
+            <a href="/fawaz-faisal">Fawaz Faisal, Founder of AEMTECH</a>
           </div>
           <div>
             <h3>Services</h3>
