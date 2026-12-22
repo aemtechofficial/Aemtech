@@ -2,6 +2,10 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
+      "source": "/fawaz-faisal",
+      "destination": "/fawaz-faisal.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
@@ -47,7 +51,7 @@
       ]
     },
     {
-      "source": "/(robots.txt|sitemap.xml)",
+      "source": "/(robots.txt|sitemap.xml|llms.txt)",
       "headers": [
         {
           "key": "Cache-Control",
