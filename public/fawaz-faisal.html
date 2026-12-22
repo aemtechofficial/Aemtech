@@ -17,6 +17,11 @@
 <meta name="twitter:title" content="Fawaz Faisal | Founder of AEMTECH, Karachi" />
 <meta name="twitter:description" content="Founder of AEMTECH, Karachi. Ecommerce growth, Shopify, performance marketing, branding, CRO and AI creative." />
 <meta name="twitter:image" content="https://aemtechofficial.com/images/founder.webp" />
+<link rel="icon" type="image/png" href="/aemtech-favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -57,44 +62,467 @@
 }
 </script>
 <style>
-  body{margin:0;background:#050505;color:#f5f0e6;font-family:Poppins,Arial,sans-serif;line-height:1.7}
-  main{max-width:980px;margin:0 auto;padding:64px 24px}
-  .eyebrow{color:#f5c518;letter-spacing:.18em;text-transform:uppercase;font-size:13px;font-weight:700}
-  h1{font-size:clamp(44px,8vw,84px);line-height:1.02;margin:12px 0}
-  h2{margin-top:44px;color:#f5c518}
-  .lead{font-size:20px;max-width:760px}
-  img{width:min(420px,100%);border-radius:24px;border:1px solid rgba(245,197,24,.45)}
-  a{color:#f5c518}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-  .card{border:1px solid rgba(245,197,24,.35);border-radius:18px;padding:18px;background:#0d0d0d}
-  .cta{display:inline-block;margin-top:28px;background:#f5c518;color:#050505;padding:14px 22px;border-radius:999px;font-weight:800;text-decoration:none}
+:root{--black:#050505;--ink:#0a0a0a;--charcoal:#0b0b0d;--panel:rgba(255,255,255,.06);--line:rgba(245,197,66,.2);--line-soft:rgba(255,255,255,.1);--gold:#f5c542;--gold-dark:#b88316;--white:#fff;--muted:#cfcfcf;--soft:#919191;--green:#43d17b;--shadow:0 24px 80px rgba(0,0,0,.46);--radius:8px;--container:1180px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{min-height:100vh;background:var(--black);color:var(--white);font-family:"Poppins",Arial,Helvetica,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:rgba(245,197,66,.3);color:#fff}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:var(--black)}::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--gold),#b88316);border-radius:4px}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+.container{width:min(var(--container),calc(100% - 48px));margin:0 auto}
+.ambient{position:fixed;inset:0;z-index:-3;background:radial-gradient(circle at 70% 12%,rgba(245,197,66,.12),transparent 28%),radial-gradient(circle at 18% 35%,rgba(245,197,66,.08),transparent 24%),linear-gradient(180deg,#050505,#080808 52%,#020202)}
+.noise{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.22;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(to bottom,black,transparent 88%)}
+.cursor-glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(245,197,66,.07),transparent 65%);transform:translate(-50%,-50%);left:-600px;top:-600px}
+/* announcement + header, same as site */
+.announcement-premium{display:flex;align-items:center;justify-content:center;padding:10px 20px;border-bottom:1px solid var(--line-soft);background:linear-gradient(90deg,rgba(245,197,66,.04),rgba(5,5,5,.9),rgba(245,197,66,.04));position:relative;z-index:60}
+.announcement-content{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--muted)}
+.announcement-dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 10px rgba(67,209,123,.5);animation:availPulse 2s infinite}
+@keyframes availPulse{0%,100%{opacity:1}50%{opacity:.4}}
+.announcement-cta{color:var(--gold);font-weight:600}.announcement-cta:hover{color:#ffe17a}
+.site-header{position:sticky;top:0;z-index:50;transition:background .25s,border .25s}
+.site-header.scrolled{background:rgba(5,5,5,.74);border-bottom:1px solid var(--line-soft);backdrop-filter:blur(18px)}
+.navbar{width:min(1240px,calc(100% - 48px));height:88px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:28px;font-weight:800;letter-spacing:-.02em;display:flex}
+.logo .t{color:var(--gold)}
+.logo:hover .logo-letter{animation:logoLetterBounce .4s ease forwards}
+@keyframes logoLetterBounce{30%{transform:translateY(-4px)}60%{transform:translateY(1px)}}
+.nav-links{display:flex;list-style:none;gap:34px;align-items:center}
+.nav-links a{color:#e7e7e7;font-size:14px;font-weight:500;position:relative;transition:color .2s}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .25s;box-shadow:0 0 18px rgba(245,197,66,.8)}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
+.menu-toggle{display:none;background:none;border:0;cursor:pointer;padding:10px}
+.menu-toggle span{display:block;width:26px;height:2px;background:#fff;margin:6px 0;transition:.3s}
+/* buttons, same as site */
+.btn{min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:0 24px;border-radius:var(--radius);border:1px solid transparent;font-size:14px;font-weight:700;transition:transform .25s,box-shadow .25s,border-color .25s;white-space:nowrap;cursor:pointer}
+.btn:hover{transform:translateY(-3px)}
+.btn-gold{position:relative;overflow:hidden;color:#080808;background:linear-gradient(135deg,#ffe17a,var(--gold) 58%,#d99d1f);box-shadow:0 14px 44px rgba(245,197,66,.27);animation:btnGlow 3s ease-in-out infinite}
+.btn-gold::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);transition:left .55s}
+.btn-gold:hover::after{left:130%}
+@keyframes btnGlow{0%,100%{box-shadow:0 14px 44px rgba(245,197,66,.27)}50%{box-shadow:0 14px 44px rgba(245,197,66,.45),0 0 30px rgba(245,197,66,.2)}}
+.btn-outline{color:#fff;background:rgba(255,255,255,.03);border-color:rgba(245,197,66,.55)}
+.btn-outline:hover{border-color:var(--gold);box-shadow:0 16px 48px rgba(245,197,66,.14)}
+/* hero */
+.hero{position:relative;padding:66px 0 30px;overflow:hidden}
+.hero-gradient{position:absolute;top:0;left:50%;transform:translateX(-50%);width:1200px;height:800px;background:radial-gradient(ellipse at center top,rgba(245,197,66,.12),transparent 60%);pointer-events:none}
+.hero-grid-pattern{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at center,black 30%,transparent 70%);pointer-events:none}
+.hero-particle{position:absolute;width:6px;height:6px;background:var(--gold);border-radius:50%;opacity:.3;animation:heroParticle 6s ease-in-out infinite;pointer-events:none}
+@keyframes heroParticle{0%,100%{transform:translateY(0) scale(1);opacity:.3}50%{transform:translateY(-20px) scale(1.5);opacity:.7}}
+.hero-grid{position:relative;display:grid;grid-template-columns:.95fr 1.05fr;align-items:center;gap:56px;min-height:640px}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;padding:8px 18px;border:1px solid rgba(67,209,123,.3);border-radius:999px;background:rgba(67,209,123,.08);margin-bottom:24px;animation:heroBadgePulse 3s ease-in-out infinite}
+.badge-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px rgba(67,209,123,.6)}
+.hero-badge span{color:var(--green);font-size:13px;font-weight:600}
+@keyframes heroBadgePulse{0%,100%{box-shadow:0 0 0 0 rgba(67,209,123,.2)}50%{box-shadow:0 0 0 8px rgba(67,209,123,0)}}
+.eyebrow{color:var(--gold);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.24em;margin-bottom:16px}
+.hero h1{font-size:clamp(52px,6.4vw,88px);font-weight:800;line-height:1.02;letter-spacing:0}
+.hero h1 .gold{color:var(--gold)}
+.hero h1 .dot{display:inline-block;width:11px;height:11px;margin-left:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 22px rgba(245,197,66,.8);animation:availPulse 2.4s infinite}
+.typed-line{margin-top:18px;font-size:clamp(18px,2.2vw,24px);font-weight:600;color:#e7e7e7}
+.typed-wrap{color:var(--gold)}
+.typed-cursor{color:var(--gold);font-weight:300;animation:cursorBlink 1s infinite}
+@keyframes cursorBlink{0%,100%{opacity:1}50%{opacity:0}}
+.hero-lead{max-width:560px;margin:20px 0 30px;color:#d5d5d5;font-size:17px;line-height:1.75}
+.hero-actions{display:flex;flex-wrap:wrap;gap:16px}
+.hero-stats{display:flex;align-items:center;gap:24px;margin-top:36px;padding:20px 28px;border:1px solid var(--line-soft);border-radius:var(--radius);background:rgba(255,255,255,.03);backdrop-filter:blur(10px);max-width:560px}
+.hero-stat{text-align:center}
+.hero-stat strong{display:block;color:var(--gold);font-size:28px;font-weight:800;line-height:1}
+.hero-stat span{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.03em}
+.hero-stat-divider{width:1px;height:40px;background:var(--line-soft)}
+/* founder photo, same frame as site */
+.founder-photo-side{position:relative;max-width:500px;margin:0 auto;width:100%;perspective:1100px}
+.fp-tilt{transition:transform .35s ease;transform-style:preserve-3d;will-change:transform}
+.fp-frame{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 32px 80px rgba(0,0,0,.5)}
+.fp-image{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top;filter:brightness(.95) contrast(1.05)}
+.fp-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(5,5,5,.6));pointer-events:none}
+.fp-corner{position:absolute;width:60px;height:60px;border:2px solid var(--gold);z-index:2}
+.fp-tl{top:-6px;left:-6px;border-right:none;border-bottom:none;border-radius:4px 0 0 0}
+.fp-br{bottom:-6px;right:-6px;border-left:none;border-top:none;border-radius:0 0 4px 0}
+.fp-badge{position:absolute;bottom:24px;left:24px;z-index:3;display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:rgba(5,5,5,.85);backdrop-filter:blur(12px);border:1px solid rgba(67,209,123,.3);color:var(--green);font-size:12px;font-weight:700}
+.fp-badge-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px rgba(67,209,123,.6);animation:availPulse 2s infinite}
+.fp-exp-badge{position:absolute;top:24px;right:-20px;z-index:3;padding:16px 20px;border-radius:16px;background:rgba(5,5,5,.9);backdrop-filter:blur(12px);border:1px solid var(--line);text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.4);animation:cmdFloat 7s ease-in-out infinite}
+.fp-exp-badge strong{display:block;color:var(--gold);font-size:28px;font-weight:800;line-height:1}
+.fp-exp-badge span{color:var(--muted);font-size:10px;line-height:1.3;text-transform:uppercase;letter-spacing:.05em}
+.fp-name-chip{position:absolute;bottom:-22px;right:18px;z-index:3;display:flex;gap:12px;align-items:center;background:rgba(14,14,16,.92);border:1px solid var(--line);border-radius:14px;padding:13px 18px;box-shadow:0 20px 50px rgba(0,0,0,.5);backdrop-filter:blur(8px);animation:cmdFloat 7s ease-in-out infinite;animation-delay:-3.5s}
+.fp-name-chip strong{display:block;font-size:13.5px}
+.fp-name-chip span{font-size:12px;color:var(--muted)}
+@keyframes cmdFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.capability-strip{width:min(680px,calc(100% - 48px));min-height:48px;margin:56px auto 0;display:flex;align-items:center;justify-content:center;gap:20px;border:1px solid rgba(245,197,66,.35);border-radius:999px;background:rgba(10,10,10,.85);backdrop-filter:blur(16px);color:#e0e0e0;font-size:13px;font-weight:500;position:relative;z-index:3;padding:10px 28px;box-shadow:0 8px 32px rgba(0,0,0,.3);flex-wrap:wrap;text-align:center}
+.capability-strip i{width:5px;height:5px;border-radius:50%;background:var(--gold);flex-shrink:0;box-shadow:0 0 8px rgba(245,197,66,.4)}
+/* marquee */
+.marquee{overflow:hidden;border-block:1px solid var(--line-soft);background:rgba(255,255,255,.025);margin-top:70px}
+.marquee-track{width:max-content;display:flex;gap:72px;padding:26px 0;color:#9b9b9b;font-size:22px;font-weight:800;animation:marqueeMove 30s linear infinite}
+.marquee-track span em{color:var(--gold);font-style:normal}
+@keyframes marqueeMove{to{transform:translateX(-50%)}}
+/* sections */
+.section-pad{padding:92px 0;position:relative}
+.center-head{max-width:760px;margin:0 auto 48px;text-align:center}
+.center-head h2,.section-head h2{font-size:clamp(34px,4vw,56px);font-weight:800;line-height:1.05}
+h2 span{color:var(--gold)}
+.center-head p:not(.eyebrow){max-width:600px;margin:16px auto 0;color:var(--muted);line-height:1.8}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.fc-quote{position:relative;padding:22px 26px;margin-bottom:26px;border-left:3px solid var(--gold);background:rgba(245,197,66,.04);border-radius:0 12px 12px 0}
+.fc-quote p{color:#d8d8d8;font-size:16px;line-height:1.75;font-style:italic}
+.story p{color:var(--muted);font-size:15px;line-height:1.85;margin-bottom:14px}
+.story p strong{color:#fff}
+.values{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.fcv-item{padding:22px 14px;border:1px solid var(--line-soft);border-radius:10px;background:rgba(255,255,255,.03);text-align:center;transition:.25s}
+.fcv-item:hover{border-color:rgba(245,197,66,.3);background:rgba(245,197,66,.05);transform:translateY(-4px)}
+.fcv-item span{display:block;font-size:24px;color:var(--gold);margin-bottom:8px}
+.fcv-item strong{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+/* expertise cards */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{position:relative;padding:30px 26px;border:1px solid var(--line-soft);border-radius:14px;background:linear-gradient(165deg,rgba(255,255,255,.05),rgba(255,255,255,.015));overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,0%),rgba(245,197,66,.14),transparent 55%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{transform:translateY(-8px);border-color:rgba(245,197,66,.45);box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 40px rgba(245,197,66,.08)}
+.card:hover::before{opacity:1}
+.card .num{font-size:12px;font-weight:800;letter-spacing:.24em;color:var(--gold)}
+.card .icon{font-size:30px;color:var(--gold);margin:18px 0 14px}
+.card h3{font-size:19px;margin-bottom:10px}
+.card p{color:var(--muted);font-size:14px;line-height:1.75}
+/* institute + agency */
+.worlds{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.world{position:relative;padding:42px 38px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(165deg,#141311,#0a0a0c);overflow:hidden;transition:transform .3s,box-shadow .3s}
+.world:hover{transform:translateY(-6px);box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 60px rgba(245,197,66,.09)}
+.world::after{content:"";position:absolute;top:-120px;right:-120px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(245,197,66,.16),transparent 70%)}
+.world .tag{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.24em;text-transform:uppercase}
+.world h3{font-size:clamp(26px,3vw,36px);margin:14px 0 14px;line-height:1.15}
+.world h3 span{color:var(--gold)}
+.world p{color:var(--muted);line-height:1.85;font-size:15px;position:relative;z-index:1}
+.world ul{list-style:none;margin-top:22px;display:grid;gap:10px;position:relative;z-index:1}
+.world li{color:#e7e7e7;font-size:14px;display:flex;gap:10px;align-items:center}
+.world li::before{content:"✓";color:var(--gold);font-weight:800}
+/* brands */
+.brands{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.brand{padding:34px 20px;text-align:center;border:1px solid var(--line-soft);border-radius:14px;background:rgba(255,255,255,.025);transition:.3s}
+.brand:hover{border-color:rgba(245,197,66,.45);transform:translateY(-6px);background:rgba(245,197,66,.04)}
+.brand strong{display:block;font-size:21px;font-weight:800;letter-spacing:.02em}
+.brand span{color:var(--soft);font-size:12px;text-transform:uppercase;letter-spacing:.14em}
+/* profiles */
+.profiles{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.profile{display:block;padding:28px 24px;border:1px solid var(--line-soft);border-radius:14px;background:rgba(255,255,255,.025);transition:.3s}
+.profile:hover{border-color:var(--gold);transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.profile .pi{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#ffe17a,var(--gold));color:#080808;font-weight:800;font-size:15px;margin-bottom:16px}
+.profile strong{display:block;font-size:16px;margin-bottom:4px}
+.profile span{color:var(--muted);font-size:13px}
+.profile em{display:block;margin-top:14px;color:var(--gold);font-style:normal;font-size:13px;font-weight:700}
+/* cta */
+.cta-band{position:relative;text-align:center;padding:80px 30px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(165deg,#161410,#0a0a0c);overflow:hidden}
+.cta-band::before{content:"";position:absolute;top:-160px;left:50%;transform:translateX(-50%);width:700px;height:400px;background:radial-gradient(ellipse,rgba(245,197,66,.18),transparent 70%)}
+.cta-band h2{font-size:clamp(32px,4.4vw,54px);font-weight:800;line-height:1.1;position:relative}
+.cta-band p{color:var(--muted);max-width:560px;margin:18px auto 32px;line-height:1.8;position:relative}
+.cta-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;position:relative}
+/* footer, same as site */
+.footer{background:#030303;padding:80px 0 24px;position:relative;overflow:hidden;margin-top:40px}
+.footer::before{content:"";position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,rgba(245,197,66,.5),transparent)}
+.footer-glow{position:absolute;top:-150px;left:50%;transform:translateX(-50%);width:600px;height:300px;background:radial-gradient(ellipse,rgba(245,197,66,.05),transparent 70%);pointer-events:none}
+.footer-grid{display:grid;grid-template-columns:1.4fr .8fr .9fr 1.1fr;gap:54px;position:relative}
+.footer p{color:var(--muted);line-height:1.8;font-size:14px}
+.footer h3{margin-bottom:16px;font-size:16px;position:relative;display:inline-block}
+.footer h3::after{content:"";position:absolute;left:0;bottom:-4px;width:24px;height:2px;background:var(--gold);border-radius:2px}
+.footer-grid>div:not(:first-child){display:grid;align-content:start;gap:10px}
+.footer-grid>div:not(:first-child) a{color:var(--muted);font-size:14px;line-height:1.8;transition:color .25s,transform .25s}
+.footer-grid>div:not(:first-child) a:hover{color:var(--gold);transform:translateX(5px)}
+.footer-logo{display:flex;margin-bottom:20px;font-size:28px;font-weight:800;letter-spacing:-.02em}
+.footer-logo .t{color:var(--gold)}
+.socials{display:flex;gap:10px;margin-top:22px}
+.socials a{width:40px;height:40px;border-radius:10px;border:1px solid var(--line-soft);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--muted);transition:.25s}
+.socials a:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-3px)}
+.footer-bottom{width:min(var(--container),calc(100% - 48px));margin:56px auto 0;padding-top:24px;border-top:1px solid var(--line-soft);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--soft);font-size:13px}
+.wa-float{position:fixed;left:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:10px;padding:13px 20px;border-radius:999px;background:rgba(8,20,12,.92);border:1px solid rgba(67,209,123,.4);color:#dff5e6;font-size:13px;font-weight:700;box-shadow:0 16px 44px rgba(0,0,0,.5);backdrop-filter:blur(10px)}
+.wa-pulse{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px rgba(67,209,123,.7);animation:availPulse 2s infinite}
+/* reveal animations, content visible without JS */
+.js .reveal{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.visible{opacity:1;transform:none}
+.js .reveal.d1{transition-delay:.1s}.js .reveal.d2{transition-delay:.2s}.js .reveal.d3{transition-delay:.3s}
+.js .hero-in{opacity:0;transform:translateY(30px);animation:heroIn .9s cubic-bezier(.2,.7,.2,1) forwards}
+.js .hero-in.d1{animation-delay:.12s}.js .hero-in.d2{animation-delay:.24s}.js .hero-in.d3{animation-delay:.36s}.js .hero-in.d4{animation-delay:.48s}
+@keyframes heroIn{to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .reveal,.js .hero-in{opacity:1;transform:none}}
+@media(max-width:1020px){.cards,.brands,.profiles{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:920px){
+  .menu-toggle{display:block}
+  .nav-links{position:absolute;top:88px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:0;padding:10px 24px 22px;background:rgba(5,5,5,.96);backdrop-filter:blur(18px);border-bottom:1px solid var(--line-soft);display:none}
+  .nav-links.open{display:flex}
+  .nav-links li{width:100%}.nav-links a{display:block;padding:13px 0;font-size:16px}
+  .hero-grid{grid-template-columns:1fr;gap:64px;min-height:0}
+  .about-grid,.worlds{grid-template-columns:1fr}
+  .fp-exp-badge{right:0}
+  .section-pad{padding:64px 0}
+}
+@media(max-width:560px){
+  .cards,.brands,.profiles,.values,.footer-grid{grid-template-columns:1fr}
+  .hero{padding-top:40px}.hero-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:16px 10px}.hero-stat strong{font-size:22px}.hero-stat span{font-size:9px}.hero-stat-divider{display:none}
+  .hero-actions .btn{width:100%}
+  .announcement-content{font-size:11px;gap:8px;flex-wrap:wrap;justify-content:center;text-align:center}
+  .fp-name-chip{right:8px;bottom:-18px;padding:10px 14px}
+  .fp-badge{bottom:14px;left:14px;font-size:11px;padding:8px 14px}
+  .world{padding:32px 24px}.cta-band{padding:56px 20px}
+  .wa-float{left:14px;bottom:14px;padding:11px 16px}
+}
 </style>
 </head>
 <body>
-<main>
-  <p class="eyebrow">Founder, AEMTECH · Karachi, Pakistan</p>
-  <h1>Fawaz Faisal</h1>
-  <p class="lead">Fawaz Faisal is the founder of AEMTECH, a Karachi based digital ecosystem helping ecommerce brands grow through Shopify stores, performance marketing, branding, CRO and AI powered creative.</p>
-  <img src="/images/founder.webp" alt="Fawaz Faisal, Founder of AEMTECH, Karachi" />
-  <h2>About Fawaz Faisal</h2>
-  <p>Fawaz Faisal leads AEMTECH from Karachi, Pakistan. AEMTECH works as both a digital agency and an institute: the agency builds and markets brands, and the institute teaches digital business and AI skills. His work connects strategy, design, Shopify development, advertising and content so a brand does not get disconnected pieces, it gets one growth system.</p>
-  <h2>Expertise</h2>
-  <div class="grid">
-    <div class="card"><strong>Shopify and Ecommerce</strong><p>Premium custom Shopify stores, product pages, CRO and conversion focused storefronts.</p></div>
-    <div class="card"><strong>Performance Marketing</strong><p>Meta ads, creative testing, funnels and growth decisions based on data.</p></div>
-    <div class="card"><strong>Branding and Design</strong><p>Brand identity, social media systems, campaign creative and premium visual direction.</p></div>
-    <div class="card"><strong>AI Creative and Education</strong><p>AI powered creative workflows and teaching digital business, ecommerce and marketing.</p></div>
+<div class="ambient"></div><div class="noise"></div><div class="cursor-glow" id="cursorGlow"></div>
+
+<div class="announcement-premium">
+  <div class="announcement-content">
+    <span class="announcement-dot"></span>
+    <span>We're Available for New Projects</span>
+    <a class="announcement-cta" href="/contact">Let's Build Something Amazing →</a>
   </div>
-  <h2>Work</h2>
-  <p>Through AEMTECH, Fawaz Faisal has worked with brands including B.Y.H, TimberLux, EL Hombre and Jalari Store across social media, ecommerce, branding and digital growth.</p>
-  <h2>Profiles</h2>
-  <ul>
-    <li><a href="https://www.linkedin.com/in/fawazfaisal">Fawaz Faisal on LinkedIn</a></li>
-    <li><a href="https://www.instagram.com/thefawazfaisal">Fawaz Faisal on Instagram</a></li>
-    <li><a href="https://www.instagram.com/aemtech_official">AEMTECH on Instagram</a></li>
-    <li><a href="https://aemtechofficial.com">AEMTECH official website</a></li>
-  </ul>
-  <a class="cta" href="https://aemtechofficial.com/contact">Work with Fawaz Faisal and AEMTECH</a>
+</div>
+
+<header class="site-header" id="siteHeader">
+  <nav class="navbar" aria-label="Main navigation">
+    <a href="/" class="logo" aria-label="AEMTECH home"><span class="logo-letter">A</span><span class="logo-letter">E</span><span class="logo-letter">M</span><span class="t">T</span><span class="logo-letter">E</span><span class="logo-letter">C</span><span class="logo-letter">H</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/">Home</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/services">Services</a></li>
+      <li><a href="/portfolio">Portfolio</a></li>
+      <li><a href="/blog">Blog</a></li>
+      <li><a href="/fawaz-faisal" class="active">Founder</a></li>
+      <li><a href="/contact">Contact</a></li>
+      <li><a class="btn btn-outline" href="/contact" style="min-height:44px">Get Started +</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-gradient"></div><div class="hero-grid-pattern"></div>
+    <span class="hero-particle" style="top:20%;left:10%"></span><span class="hero-particle" style="top:60%;left:85%;animation-delay:-2s"></span><span class="hero-particle" style="top:80%;left:20%;animation-delay:-4s"></span><span class="hero-particle" style="top:30%;left:75%;animation-delay:-1s"></span><span class="hero-particle" style="top:50%;left:5%;animation-delay:-3s"></span>
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge hero-in"><span class="badge-dot"></span><span>Available for Projects</span></div>
+        <p class="eyebrow hero-in d1">Founder, AEMTECH · Karachi, Pakistan</p>
+        <h1 class="hero-in d1">Fawaz <span class="gold">Faisal</span><span class="dot"></span></h1>
+        <p class="typed-line hero-in d2">Building brands that sell with <span class="typed-wrap" id="typed">Shopify</span><span class="typed-cursor">|</span></p>
+        <p class="hero-lead hero-in d2">Fawaz Faisal is the founder of AEMTECH, a Karachi based digital ecosystem helping ecommerce brands grow through Shopify stores, performance marketing, branding, CRO and AI powered creative.</p>
+        <div class="hero-actions hero-in d3">
+          <a class="btn btn-gold" href="/contact">Work With Me →</a>
+          <a class="btn btn-outline" href="https://www.linkedin.com/in/fawazfaisal" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
+        </div>
+        <div class="hero-stats hero-in d4">
+          <div class="hero-stat"><strong>3+</strong><span>Years Experience</span></div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat"><strong>10+</strong><span>Projects Delivered</span></div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat"><strong>2</strong><span>Institute + Agency</span></div>
+        </div>
+      </div>
+      <div class="founder-photo-side hero-in d2">
+        <div class="fp-tilt" id="fpTilt">
+          <div class="fp-corner fp-tl"></div><div class="fp-corner fp-br"></div>
+          <div class="fp-frame">
+            <img class="fp-image" src="/images/founder.webp" alt="Fawaz Faisal, Founder of AEMTECH, Karachi" />
+            <div class="fp-overlay"></div>
+          </div>
+          <div class="fp-badge"><span class="fp-badge-dot"></span>Available for Projects</div>
+          <div class="fp-exp-badge"><strong>3+</strong><span>Years<br />Experience</span></div>
+          <div class="fp-name-chip"><div><strong>Fawaz Faisal</strong><span>Founder, AEMTECH · Karachi</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="capability-strip reveal"><span>Shopify</span><i></i><span>Performance Marketing</span><i></i><span>Branding</span><i></i><span>CRO</span><i></i><span>AI Creative</span></div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack">
+    <span>DESIGN THE FUTURE <em>WITH AEMTECH</em></span><span>LEARN · BUILD · MARKET · EARN</span><span>DESIGN THE FUTURE <em>WITH AEMTECH</em></span><span>LEARN · BUILD · MARKET · EARN</span>
+  </div></div>
+
+  <!-- ABOUT -->
+  <section class="section-pad">
+    <div class="container">
+      <div class="center-head reveal">
+        <p class="eyebrow">The person behind AEMTECH</p>
+        <h2>About <span>Fawaz Faisal</span></h2>
+      </div>
+      <div class="about-grid">
+        <div class="reveal">
+          <div class="fc-quote"><p>"Every business deserves premium creative, not just the big brands. My job is to give you that level of craft with none of the agency runaround."</p></div>
+          <div class="story">
+            <p><strong>Fawaz Faisal leads AEMTECH from Karachi, Pakistan.</strong> AEMTECH works as both a digital agency and an institute: the agency builds and markets brands, and the institute teaches digital business and AI skills.</p>
+            <p>AEMTECH started as an institute teaching digital skills. That taught him what most agencies get wrong: pretty work with no thinking behind it. So he built the opposite. No juniors, no templates, no handoffs.</p>
+            <p>His work connects strategy, design, Shopify development, advertising and content so a brand does not get disconnected pieces, it gets one growth system. He personally leads every project from initial brief to final delivery.</p>
+          </div>
+        </div>
+        <div class="values reveal d1">
+          <div class="fcv-item"><span>♕</span><strong>Premium Only</strong></div>
+          <div class="fcv-item"><span>⚡</span><strong>Direct Access</strong></div>
+          <div class="fcv-item"><span>↗</span><strong>Growth Focus</strong></div>
+          <div class="fcv-item"><span>✦</span><strong>Long-Term</strong></div>
+          <div class="fcv-item"><span>◈</span><strong>Karachi Based</strong></div>
+          <div class="fcv-item"><span>◎</span><strong>Global Delivery</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERTISE -->
+  <section class="section-pad" style="padding-top:20px">
+    <div class="container">
+      <div class="center-head reveal">
+        <p class="eyebrow">Expertise</p>
+        <h2>What Fawaz Faisal <span>Does Best</span></h2>
+        <p>One founder, one growth system. Store, ads, brand and creative working together instead of fighting each other.</p>
+      </div>
+      <div class="cards">
+        <article class="card reveal"><div class="num">01</div><div class="icon">⬢</div><h3>Shopify and Ecommerce</h3><p>Premium custom Shopify stores, product pages, CRO and conversion focused storefronts.</p></article>
+        <article class="card reveal d1"><div class="num">02</div><div class="icon">↗</div><h3>Performance Marketing</h3><p>Meta ads, creative testing, funnels and growth decisions based on data.</p></article>
+        <article class="card reveal d2"><div class="num">03</div><div class="icon">♕</div><h3>Branding and Design</h3><p>Brand identity, social media systems, campaign creative and premium visual direction.</p></article>
+        <article class="card reveal d3"><div class="num">04</div><div class="icon">✦</div><h3>AI Creative and Education</h3><p>AI powered creative workflows and teaching digital business, ecommerce and marketing.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTITUTE + AGENCY -->
+  <section class="section-pad" style="padding-top:20px">
+    <div class="container">
+      <div class="center-head reveal">
+        <p class="eyebrow">One ecosystem, two worlds</p>
+        <h2>Institute <span>+ Agency</span></h2>
+        <p>AEMTECH is not one service. It is a digital ecosystem built by Fawaz Faisal in Karachi, serving brands and students globally.</p>
+      </div>
+      <div class="worlds">
+        <article class="world reveal">
+          <p class="tag">AEMTECH Institute</p>
+          <h3>Learn. Build. <span>Market. Earn.</span></h3>
+          <p>The institute teaches digital business and AI skills the practical way: graphic design, Shopify, ecommerce, branding, websites and digital marketing, taught step by step with the why behind every move.</p>
+          <ul><li>Digital Business and AI Master Program</li><li>Shopify and ecommerce, hands on</li><li>Branding, design and marketing fundamentals</li></ul>
+        </article>
+        <article class="world reveal d1">
+          <p class="tag">AEMTECH Digital Agency</p>
+          <h3>Brands that <span>look serious</span></h3>
+          <p>The agency builds and markets brands end to end: premium Shopify stores, performance marketing, branding, social media and AI powered creative, led personally by the founder from brief to delivery.</p>
+          <ul><li>Premium custom Shopify stores</li><li>Meta ads and creative testing</li><li>Branding, content and CRO systems</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="section-pad" style="padding-top:20px">
+    <div class="container">
+      <div class="center-head reveal">
+        <p class="eyebrow">Work</p>
+        <h2>Brands Fawaz Faisal <span>Has Worked With</span></h2>
+        <p>Through AEMTECH, Fawaz Faisal has worked with brands across social media, ecommerce, branding and digital growth.</p>
+      </div>
+      <div class="brands">
+        <div class="brand reveal"><strong>B.Y.H</strong><span>Build Your Home World</span></div>
+        <div class="brand reveal d1"><strong>TimberLux</strong><span>Premium Furniture</span></div>
+        <div class="brand reveal d2"><strong>EL Hombre</strong><span>Perfume Brand</span></div>
+        <div class="brand reveal d3"><strong>Jalari Store</strong><span>Beauty and Ecommerce</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFILES -->
+  <section class="section-pad" style="padding-top:20px">
+    <div class="container">
+      <div class="center-head reveal">
+        <p class="eyebrow">Profiles</p>
+        <h2>Find Fawaz Faisal <span>Everywhere</span></h2>
+      </div>
+      <div class="profiles">
+        <a class="profile reveal" href="https://www.linkedin.com/in/fawazfaisal" target="_blank" rel="noopener noreferrer"><span class="pi">in</span><strong>Fawaz Faisal on LinkedIn</strong><span>Founder @ AEMTECH, Karachi</span><em>Connect →</em></a>
+        <a class="profile reveal d1" href="https://www.instagram.com/thefawazfaisal" target="_blank" rel="noopener noreferrer"><span class="pi">ig</span><strong>Fawaz Faisal on Instagram</strong><span>@thefawazfaisal</span><em>Follow →</em></a>
+        <a class="profile reveal d2" href="https://www.instagram.com/aemtech_official" target="_blank" rel="noopener noreferrer"><span class="pi">A</span><strong>AEMTECH on Instagram</strong><span>@aemtech_official</span><em>Follow →</em></a>
+        <a class="profile reveal d3" href="https://aemtechofficial.com"><span class="pi">⌂</span><strong>AEMTECH Official Website</strong><span>aemtechofficial.com</span><em>Visit →</em></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section-pad" style="padding-top:20px">
+    <div class="container">
+      <div class="cta-band reveal">
+        <p class="eyebrow">Design the future with AEMTECH</p>
+        <h2>Work with <span>Fawaz Faisal</span></h2>
+        <p>Premium Shopify stores, performance marketing and branding, led personally by the founder. Karachi based, delivering globally.</p>
+        <div class="cta-actions">
+          <a class="btn btn-gold" href="/contact">Start a Project →</a>
+          <a class="btn btn-outline" href="https://wa.me/923310009519" target="_blank" rel="noopener noreferrer">WhatsApp AEMTECH</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer class="footer">
+  <div class="footer-glow"></div>
+  <div class="container footer-grid">
+    <div>
+      <a href="/" class="footer-logo" aria-label="AEMTECH home">AEM<span class="t">T</span>ECH</a>
+      <p>A premium creative and marketing agency helping ambitious brands grow through strategy, identity, content, campaigns, and digital experiences.</p>
+      <div class="socials">
+        <a href="https://wa.me/923310009519" target="_blank" rel="noopener noreferrer" aria-label="AEMTECH on WhatsApp">wa</a>
+        <a href="mailto:aemtechofficial@gmail.com" aria-label="Email AEMTECH">mail</a>
+        <a href="https://www.instagram.com/aemtech_official" target="_blank" rel="noopener noreferrer" aria-label="AEMTECH on Instagram">ig</a>
+        <a href="https://www.linkedin.com/in/fawazfaisal" target="_blank" rel="noopener noreferrer" aria-label="Fawaz Faisal on LinkedIn">in</a>
+      </div>
+    </div>
+    <div>
+      <h3>Quick Links</h3>
+      <a href="/">Home</a><a href="/about">About Us</a><a href="/services">Services</a><a href="/portfolio">Portfolio</a><a href="/blog">Blog</a><a href="/contact">Contact</a><a href="/fawaz-faisal">Fawaz Faisal, Founder of AEMTECH</a>
+    </div>
+    <div>
+      <h3>Services</h3>
+      <a href="/services/brand-identity">Brand Identity</a><a href="/services/logo-design">Logo Design</a><a href="/services/graphic-design">Graphic Design</a><a href="/services/social-media-management">Social Media</a><a href="/services/digital-marketing">Digital Marketing</a><a href="/services/website-development">Web &amp; Ecommerce</a>
+    </div>
+    <div>
+      <h3>Get In Touch</h3>
+      <a href="mailto:aemtechofficial@gmail.com">aemtechofficial@gmail.com</a>
+      <a href="tel:+923310009519">0331-0009519</a>
+      <a href="https://wa.me/923310009519" target="_blank" rel="noopener noreferrer">WhatsApp Chat</a>
+      <a href="/contact">Karachi, Pakistan</a>
+    </div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 AEMTECH. All Rights Reserved.</span><span>Crafted with ♥ by AEMTECH</span></div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/923310009519" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><span>Chat with us</span><span class="wa-pulse"></span></a>
+
+<script>
+(function(){
+  var header=document.getElementById('siteHeader');
+  addEventListener('scroll',function(){header.classList.toggle('scrolled',scrollY>10)},{passive:true});
+  var toggle=document.getElementById('menuToggle'),nav=document.getElementById('navLinks');
+  toggle.addEventListener('click',function(){var open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',open)});
+  // reveal on scroll
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}})},{threshold:.12});
+    els.forEach(function(el){io.observe(el)});
+    setTimeout(function(){els.forEach(function(el){el.classList.add('visible')})},3500);
+  }else{els.forEach(function(el){el.classList.add('visible')})}
+  // typed words
+  var words=['Shopify','Performance Marketing','Branding','CRO','AI Creative'],wi=0,typed=document.getElementById('typed');
+  if(typed&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    typed.style.transition='opacity .35s';setInterval(function(){wi=(wi+1)%words.length;typed.style.opacity=0;setTimeout(function(){typed.textContent=words[wi];typed.style.opacity=1},350)},2800);
+  }
+  // photo tilt
+  var tilt=document.getElementById('fpTilt');
+  if(tilt&&matchMedia('(hover:hover)').matches){
+    tilt.parentElement.addEventListener('mousemove',function(e){
+      var r=tilt.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      tilt.style.transform='rotateY('+(x*7)+'deg) rotateX('+(-y*7)+'deg)';
+    });
+    tilt.parentElement.addEventListener('mouseleave',function(){tilt.style.transform=''});
+  }
+  // card spotlight
+  document.querySelectorAll('.card').forEach(function(c){
+    c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');c.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')});
+  });
+  // cursor glow
+  var glow=document.getElementById('cursorGlow');
+  addEventListener('mousemove',function(e){glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'},{passive:true});
+  // marquee duplicate for seamless loop
+  var track=document.getElementById('marqueeTrack');track.innerHTML+=track.innerHTML;
+})();
+</script>
 </body>
 </html>
