@@ -45,11 +45,13 @@ export type Project = {
   accent: string;
   deliverables: string[];
   image?: string;
+  logo?: string;
+  logoCrop?: [number, number, number, number]; // fractions of logo image: x, y, w, h
 };
 
 export const PROJECTS: Project[] = [
   {
-    slug: "sr-global", image: "/images/portfolio/sr-global/brand-sr-global.png",
+    slug: "sr-global", logo: "/images/clients/sr-global.png", image: "/images/portfolio/sr-global/brand-sr-global.png",
     name: "S.R Global",
     category: "Luxury Brand Identity",
     mono: "S.R",
@@ -61,7 +63,7 @@ export const PROJECTS: Project[] = [
     deliverables: ["Logo system", "Brochure", "Letterhead", "Brand guidelines"],
   },
   {
-    slug: "byh-world", image: "/images/portfolio/byh-world/brand-byh-stationery.png",
+    slug: "byh-world", logo: "/images/clients/byh-world.png", image: "/images/portfolio/byh-world/brand-byh-stationery.png",
     name: "Build Your Home World",
     category: "Complete Brand Identity",
     mono: "B.Y.H",
@@ -73,7 +75,7 @@ export const PROJECTS: Project[] = [
     deliverables: ["Monogram + house icon", "Tri-fold brochure", "Stationery", "Print-ready kit"],
   },
   {
-    slug: "ms-enterprise", image: "/images/portfolio/ms-enterprise/brand-ms-enterprise.png",
+    slug: "ms-enterprise", logo: "/images/clients/ms-enterprise.png", image: "/images/portfolio/ms-enterprise/brand-ms-enterprise.png",
     name: "MS Enterprise",
     category: "Minimal Identity",
     mono: "M.S",
@@ -85,7 +87,7 @@ export const PROJECTS: Project[] = [
     deliverables: ["Monogram logo", "Letterhead", "Document templates", "Colour system"],
   },
   {
-    slug: "ms-stationery", image: "/images/portfolio/ms-stationery/brand-ms-stationery-identity.png",
+    slug: "ms-stationery", logo: "/images/portfolio/ms-stationery/logo-badge.png", image: "/images/portfolio/ms-stationery/brand-ms-stationery-identity.png",
     name: "MS Stationery",
     category: "Brand + Shopify Store",
     mono: "MS",
@@ -97,7 +99,7 @@ export const PROJECTS: Project[] = [
     deliverables: ["Badge logo", "Custom Liquid theme", "Bulk pricing", "WhatsApp ordering"],
   },
   {
-    slug: "zabs-international", image: "/images/portfolio/zabs/hero.png",
+    slug: "zabs-international", logo: "/images/portfolio/zabs/hero.png", logoCrop: [0.162, 0.02, 0.084, 0.062], image: "/images/portfolio/zabs/hero.png",
     name: "ZABS Trading",
     category: "Fintech Website",
     mono: "Z",
@@ -109,7 +111,7 @@ export const PROJECTS: Project[] = [
     deliverables: ["Live ticker", "Dashboard charts", "Education center", "Compliance footer"],
   },
   {
-    slug: "us-global-star-trading", image: "/images/portfolio/usgst/hero.png",
+    slug: "us-global-star-trading", logo: "/images/portfolio/usgst/hero.png", logoCrop: [0.052, 0.008, 0.064, 0.072], image: "/images/portfolio/usgst/hero.png",
     name: "US Global Star Trading",
     category: "Fintech Website",
     mono: "US",
@@ -119,7 +121,7 @@ export const PROJECTS: Project[] = [
     deliverables: ["Website design", "Dashboard visuals", "Product sections"],
   },
   {
-    slug: "aemtech-website", image: "/images/portfolio/aemtech/hero.png",
+    slug: "aemtech-website", logo: "/aemtech-favicon.png", image: "/images/portfolio/aemtech/hero.png",
     name: "AEMTECH Website",
     category: "Agency Website",
     mono: "A",
