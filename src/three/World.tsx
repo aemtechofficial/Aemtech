@@ -304,53 +304,85 @@ function ServiceCluster() {
 }
 
 /* ---------- Stage 2: Work carousel (canvas-textured frames) ---------- */
+function drawCard(x: CanvasRenderingContext2D, p: Project, img: HTMLImageElement | null) {
+  const W = 512;
+  const H = 640;
+  const IMG_H = 416; // thumbnail fills top ~65%
+  const g = x.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, p.bg[0]);
+  g.addColorStop(1, p.bg[1]);
+  x.fillStyle = g;
+  x.fillRect(0, 0, W, H);
+  if (img && img.naturalWidth > 0) {
+    // cover-crop thumbnail into top area, no distortion
+    const scale = Math.max(W / img.naturalWidth, IMG_H / img.naturalHeight) * 1.3;
+    const dw = img.naturalWidth * scale;
+    const dh = img.naturalHeight * scale;
+    x.save();
+    x.beginPath();
+    x.rect(0, 0, W, IMG_H);
+    x.clip();
+    x.drawImage(img, (W - dw) / 2, (IMG_H - dh) / 2, dw, dh);
+    // fade thumbnail into the dark band
+    const fade = x.createLinearGradient(0, IMG_H - 110, 0, IMG_H);
+    fade.addColorStop(0, "rgba(5,5,5,0)");
+    fade.addColorStop(1, "rgba(5,5,5,0.92)");
+    x.fillStyle = fade;
+    x.fillRect(0, IMG_H - 110, W, 110);
+    x.restore();
+  } else {
+    // monogram fallback while/if thumbnail unavailable
+    x.strokeStyle = p.accent + "30";
+    x.lineWidth = 2;
+    for (let r = 60; r < 420; r += 55) {
+      x.beginPath();
+      x.arc(256, 220, r, 0, Math.PI * 2);
+      x.stroke();
+    }
+    x.textAlign = "center";
+    x.textBaseline = "middle";
+    x.shadowColor = p.accent;
+    x.shadowBlur = 40;
+    x.fillStyle = p.fg;
+    const size = p.mono.length > 3 ? 110 : 150;
+    x.font = `800 ${size}px Poppins, Arial, sans-serif`;
+    x.fillText(p.mono, 256, 220);
+    x.shadowBlur = 0;
+  }
+  // gold divider under thumbnail
+  x.fillStyle = p.accent;
+  x.fillRect(228, IMG_H + 26, 56, 4);
+  x.textAlign = "center";
+  x.textBaseline = "middle";
+  x.fillStyle = "#ffffff";
+  x.font = "600 31px Poppins, Arial, sans-serif";
+  x.fillText(p.name, 256, 512, 452);
+  x.fillStyle = p.accent;
+  x.font = "500 20px Poppins, Arial, sans-serif";
+  x.fillText(p.category.toUpperCase(), 256, 558, 452);
+  x.strokeStyle = p.accent;
+  x.lineWidth = 4;
+  x.strokeRect(14, 14, 484, 612);
+}
+
 function makeTexture(p: Project) {
   const c = document.createElement("canvas");
   c.width = 512;
   c.height = 640;
   const x = c.getContext("2d")!;
-  const g = x.createLinearGradient(0, 0, 512, 640);
-  g.addColorStop(0, p.bg[0]);
-  g.addColorStop(1, p.bg[1]);
-  x.fillStyle = g;
-  x.fillRect(0, 0, 512, 640);
-  // concentric rings
-  x.strokeStyle = p.accent + "30";
-  x.lineWidth = 2;
-  for (let r = 60; r < 420; r += 55) {
-    x.beginPath();
-    x.arc(256, 280, r, 0, Math.PI * 2);
-    x.stroke();
-  }
-  // diagonal grid
-  x.strokeStyle = p.accent + "12";
-  for (let i = -640; i < 640; i += 40) {
-    x.beginPath();
-    x.moveTo(i, 0);
-    x.lineTo(i + 640, 640);
-    x.stroke();
-  }
-  x.textAlign = "center";
-  x.textBaseline = "middle";
-  x.shadowColor = p.accent;
-  x.shadowBlur = 40;
-  x.fillStyle = p.fg;
-  const size = p.mono.length > 3 ? 110 : 150;
-  x.font = `800 ${size}px Poppins, Arial, sans-serif`;
-  x.fillText(p.mono, 256, 280);
-  x.shadowBlur = 0;
-  x.fillStyle = "#ffffff";
-  x.font = "600 30px Poppins, Arial, sans-serif";
-  x.fillText(p.name, 256, 500);
-  x.fillStyle = p.accent;
-  x.font = "500 20px Poppins, Arial, sans-serif";
-  x.fillText(p.category.toUpperCase(), 256, 545);
-  x.strokeStyle = p.accent;
-  x.lineWidth = 4;
-  x.strokeRect(14, 14, 484, 612);
+  drawCard(x, p, null);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = 8;
+  if (p.image) {
+    const img = new Image();
+    img.decoding = "async";
+    img.onload = () => {
+      drawCard(x, p, img);
+      t.needsUpdate = true;
+    };
+    img.src = p.image;
+  }
   return t;
 }
 
@@ -404,6 +436,12 @@ function WorkCarousel() {
       alive = false;
     };
   }, []);
+  useEffect(
+    () => () => {
+      textures?.forEach((t) => t.dispose());
+    },
+    [textures],
+  );
   useFrame((s) => {
     const n = PROJECTS.length;
     const target = -(store.activeProject / n) * Math.PI * 2;
