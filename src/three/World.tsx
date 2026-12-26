@@ -304,7 +304,54 @@ function ServiceCluster() {
 }
 
 /* ---------- Stage 2: Work carousel (canvas-textured frames) ---------- */
-function drawCard(x: CanvasRenderingContext2D, p: Project, img: HTMLImageElement | null) {
+function drawLogoBadge(x: CanvasRenderingContext2D, p: Project, logo: HTMLImageElement | null) {
+  // prominent logo badge centered on the thumbnail, like the old big cards
+  const cx = 256;
+  const cy = 208;
+  let sw = 0, sh = 0, sx = 0, sy = 0;
+  if (logo && logo.naturalWidth > 0) {
+    if (p.logoCrop) {
+      sx = p.logoCrop[0] * logo.naturalWidth;
+      sy = p.logoCrop[1] * logo.naturalHeight;
+      sw = p.logoCrop[2] * logo.naturalWidth;
+      sh = p.logoCrop[3] * logo.naturalHeight;
+    } else { sw = logo.naturalWidth; sh = logo.naturalHeight; }
+  }
+  const aspect = sw > 0 ? sw / sh : 1;
+  const wide = aspect > 1.7;
+  const bw = wide ? 216 : 168; // badge ~33-42% of card width, logo stays readable
+  const bh = wide ? 104 : 168;
+  const r = wide ? 52 : 84;
+  x.save();
+  x.shadowColor = "rgba(0,0,0,0.55)";
+  x.shadowBlur = 26;
+  x.shadowOffsetY = 8;
+  x.beginPath();
+  x.roundRect(cx - bw / 2, cy - bh / 2, bw, bh, r);
+  x.fillStyle = "rgba(8,8,8,0.82)";
+  x.fill();
+  x.shadowBlur = 0;
+  x.shadowOffsetY = 0;
+  x.strokeStyle = p.accent;
+  x.lineWidth = 3;
+  x.stroke();
+  x.clip();
+  if (sw > 0 && logo) {
+    const pad = wide ? 18 : 22;
+    const scale = Math.min((bw - pad * 2) / sw, (bh - pad * 2) / sh);
+    const dw = sw * scale, dh = sh * scale;
+    x.drawImage(logo, sx, sy, sw, sh, cx - dw / 2, cy - dh / 2, dw, dh);
+  } else {
+    x.textAlign = "center";
+    x.textBaseline = "middle";
+    x.fillStyle = p.fg;
+    x.font = `800 ${p.mono.length > 3 ? 44 : 58}px Poppins, Arial, sans-serif`;
+    x.fillText(p.mono, cx, cy + 2);
+  }
+  x.restore();
+}
+
+function drawCard(x: CanvasRenderingContext2D, p: Project, img: HTMLImageElement | null, logo: HTMLImageElement | null = null) {
   const W = 512;
   const H = 640;
   const IMG_H = 416; // thumbnail fills top ~65%
@@ -349,6 +396,7 @@ function drawCard(x: CanvasRenderingContext2D, p: Project, img: HTMLImageElement
     x.fillText(p.mono, 256, 220);
     x.shadowBlur = 0;
   }
+  if (img && img.naturalWidth > 0) drawLogoBadge(x, p, logo);
   // gold divider under thumbnail
   x.fillStyle = p.accent;
   x.fillRect(228, IMG_H + 26, 56, 4);
@@ -374,14 +422,20 @@ function makeTexture(p: Project) {
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = 8;
+  let thumb: HTMLImageElement | null = null;
+  let logoImg: HTMLImageElement | null = null;
+  const redraw = () => { drawCard(x, p, thumb, logoImg); t.needsUpdate = true; };
   if (p.image) {
     const img = new Image();
     img.decoding = "async";
-    img.onload = () => {
-      drawCard(x, p, img);
-      t.needsUpdate = true;
-    };
+    img.onload = () => { thumb = img; redraw(); };
     img.src = p.image;
+  }
+  if (p.logo) {
+    const lg = new Image();
+    lg.decoding = "async";
+    lg.onload = () => { logoImg = lg; redraw(); };
+    lg.src = p.logo;
   }
   return t;
 }
