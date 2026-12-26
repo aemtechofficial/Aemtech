@@ -304,10 +304,29 @@ function ServiceCluster() {
 }
 
 /* ---------- Stage 2: Work carousel (canvas-textured frames) ---------- */
-function drawLogoBadge(x: CanvasRenderingContext2D, p: Project, logo: HTMLImageElement | null) {
-  // prominent logo badge centered on the thumbnail, like the old big cards
-  const cx = 256;
-  const cy = 208;
+function drawCard(x: CanvasRenderingContext2D, p: Project, logo: HTMLImageElement | null = null) {
+  const W = 512;
+  const H = 640;
+  const IMG_H = 416; // logo area, top ~65%
+  const g = x.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, p.bg[0]);
+  g.addColorStop(1, p.bg[1]);
+  x.fillStyle = g;
+  x.fillRect(0, 0, W, H);
+  // subtle rings + glow behind the logo, like the original monogram cards
+  const glow = x.createRadialGradient(256, 215, 20, 256, 215, 300);
+  glow.addColorStop(0, p.accent + "33");
+  glow.addColorStop(1, p.accent + "00");
+  x.fillStyle = glow;
+  x.fillRect(0, 0, W, IMG_H + 40);
+  x.strokeStyle = p.accent + "30";
+  x.lineWidth = 2;
+  for (let r = 60; r < 420; r += 55) {
+    x.beginPath();
+    x.arc(256, 215, r, 0, Math.PI * 2);
+    x.stroke();
+  }
+  // ONLY the project logo, big and centered, as the thumbnail
   let sw = 0, sh = 0, sx = 0, sy = 0;
   if (logo && logo.naturalWidth > 0) {
     if (p.logoCrop) {
@@ -317,75 +336,19 @@ function drawLogoBadge(x: CanvasRenderingContext2D, p: Project, logo: HTMLImageE
       sh = p.logoCrop[3] * logo.naturalHeight;
     } else { sw = logo.naturalWidth; sh = logo.naturalHeight; }
   }
-  const aspect = sw > 0 ? sw / sh : 1;
-  const wide = aspect > 1.7;
-  const bw = wide ? 216 : 168; // badge ~33-42% of card width, logo stays readable
-  const bh = wide ? 104 : 168;
-  const r = wide ? 52 : 84;
-  x.save();
-  x.shadowColor = "rgba(0,0,0,0.55)";
-  x.shadowBlur = 26;
-  x.shadowOffsetY = 8;
-  x.beginPath();
-  x.roundRect(cx - bw / 2, cy - bh / 2, bw, bh, r);
-  x.fillStyle = "rgba(8,8,8,0.82)";
-  x.fill();
-  x.shadowBlur = 0;
-  x.shadowOffsetY = 0;
-  x.strokeStyle = p.accent;
-  x.lineWidth = 3;
-  x.stroke();
-  x.clip();
   if (sw > 0 && logo) {
-    const pad = wide ? 18 : 22;
-    const scale = Math.min((bw - pad * 2) / sw, (bh - pad * 2) / sh);
+    const aspect = sw / sh;
+    const maxW = aspect > 1.7 ? 368 : aspect > 1.1 ? 340 : 272; // wide ~72%, square ~53% of card width
+    const maxH = 308;
+    const scale = Math.min(maxW / sw, maxH / sh);
     const dw = sw * scale, dh = sh * scale;
-    x.drawImage(logo, sx, sy, sw, sh, cx - dw / 2, cy - dh / 2, dw, dh);
-  } else {
-    x.textAlign = "center";
-    x.textBaseline = "middle";
-    x.fillStyle = p.fg;
-    x.font = `800 ${p.mono.length > 3 ? 44 : 58}px Poppins, Arial, sans-serif`;
-    x.fillText(p.mono, cx, cy + 2);
-  }
-  x.restore();
-}
-
-function drawCard(x: CanvasRenderingContext2D, p: Project, img: HTMLImageElement | null, logo: HTMLImageElement | null = null) {
-  const W = 512;
-  const H = 640;
-  const IMG_H = 416; // thumbnail fills top ~65%
-  const g = x.createLinearGradient(0, 0, W, H);
-  g.addColorStop(0, p.bg[0]);
-  g.addColorStop(1, p.bg[1]);
-  x.fillStyle = g;
-  x.fillRect(0, 0, W, H);
-  if (img && img.naturalWidth > 0) {
-    // cover-crop thumbnail into top area, no distortion
-    const scale = Math.max(W / img.naturalWidth, IMG_H / img.naturalHeight) * 1.3;
-    const dw = img.naturalWidth * scale;
-    const dh = img.naturalHeight * scale;
     x.save();
-    x.beginPath();
-    x.rect(0, 0, W, IMG_H);
-    x.clip();
-    x.drawImage(img, (W - dw) / 2, (IMG_H - dh) / 2, dw, dh);
-    // fade thumbnail into the dark band
-    const fade = x.createLinearGradient(0, IMG_H - 110, 0, IMG_H);
-    fade.addColorStop(0, "rgba(5,5,5,0)");
-    fade.addColorStop(1, "rgba(5,5,5,0.92)");
-    x.fillStyle = fade;
-    x.fillRect(0, IMG_H - 110, W, 110);
+    x.shadowColor = p.accent;
+    x.shadowBlur = 34;
+    x.drawImage(logo, sx, sy, sw, sh, 256 - dw / 2, 215 - dh / 2, dw, dh);
     x.restore();
   } else {
-    // monogram fallback while/if thumbnail unavailable
-    x.strokeStyle = p.accent + "30";
-    x.lineWidth = 2;
-    for (let r = 60; r < 420; r += 55) {
-      x.beginPath();
-      x.arc(256, 220, r, 0, Math.PI * 2);
-      x.stroke();
-    }
+    // monogram fallback if logo unavailable
     x.textAlign = "center";
     x.textBaseline = "middle";
     x.shadowColor = p.accent;
@@ -393,11 +356,10 @@ function drawCard(x: CanvasRenderingContext2D, p: Project, img: HTMLImageElement
     x.fillStyle = p.fg;
     const size = p.mono.length > 3 ? 110 : 150;
     x.font = `800 ${size}px Poppins, Arial, sans-serif`;
-    x.fillText(p.mono, 256, 220);
+    x.fillText(p.mono, 256, 215);
     x.shadowBlur = 0;
   }
-  if (img && img.naturalWidth > 0) drawLogoBadge(x, p, logo);
-  // gold divider under thumbnail
+  // gold divider under logo area
   x.fillStyle = p.accent;
   x.fillRect(228, IMG_H + 26, 56, 4);
   x.textAlign = "center";
@@ -422,15 +384,8 @@ function makeTexture(p: Project) {
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = 8;
-  let thumb: HTMLImageElement | null = null;
   let logoImg: HTMLImageElement | null = null;
-  const redraw = () => { drawCard(x, p, thumb, logoImg); t.needsUpdate = true; };
-  if (p.image) {
-    const img = new Image();
-    img.decoding = "async";
-    img.onload = () => { thumb = img; redraw(); };
-    img.src = p.image;
-  }
+  const redraw = () => { drawCard(x, p, logoImg); t.needsUpdate = true; };
   if (p.logo) {
     const lg = new Image();
     lg.decoding = "async";
