@@ -208,7 +208,7 @@ export const allCaseStudies: CaseStudy[] = [
     industry: 'Furniture & Interiors',
     duration: '3 Weeks',
     year: '2024',
-    overview: 'B.Y.H (Build Your Home) World is a Karachi-based furniture and interiors brand offering premium solutions across wood, metal, fibreglass, and glass divisions. They needed a complete luxury brand identity that could represent their high-end positioning across every customer touchpoint, from the logo to the brochure handed to clients.',
+    overview: 'B.Y.H (Build Your Home) World is a Karachi-based furniture and interiors brand offering premium solutions across wood and MDF, metal, fibreglass, and decorative glass work. They needed a complete luxury brand identity that could represent their high-end positioning across every customer touchpoint, from the logo to the brochure handed to clients.',
     challenge: 'B.Y.H World had no cohesive brand identity. Their materials looked disconnected, with no consistent logo usage, no professional stationery, and no premium sales collateral. For a brand selling luxury interiors, the branding itself needed to feel luxurious before a single word was read.',
     solution: 'We built a complete black and gold luxury identity system. A bold B.Y.H monogram with a house icon, matching business cards for the team, a detailed tri-fold brochure covering all four material divisions, branded letterheads, and envelope design. Every piece uses the same gold-on-black language so the brand feels premium everywhere it appears.',
     brandColors: ['#0a0a0a', '#c9a227', '#ffffff', '#1a1a1a'],
@@ -222,7 +222,7 @@ export const allCaseStudies: CaseStudy[] = [
       { step: '01', title: 'Brand Discovery', desc: 'Studied the furniture and interiors market in Karachi. Defined the luxury positioning: black and gold, bold typography, architectural motifs.' },
       { step: '02', title: 'Logo Design', desc: 'Designed the B.Y.H monogram with an integrated house icon. Created black and white versions for different backgrounds.' },
       { step: '03', title: 'Stationery System', desc: 'Business cards for the team, two letterhead designs, and matching envelopes, all in the same luxury language.' },
-      { step: '04', title: 'Tri-Fold Brochure', desc: 'A premium brochure covering the brand story, premium solutions, building materials, and all four divisions: wood and MDF, metal, fibreglass, and glass.' },
+      { step: '04', title: 'Tri-Fold Brochure', desc: 'A premium brochure covering the brand story, premium solutions, building materials, and the full range: wood and MDF, metal, fibreglass, and decorative glass work.' },
     ],
     features: [
       'Luxury B.Y.H monogram logo',
