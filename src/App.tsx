@@ -541,6 +541,15 @@ export default function App() {
           {/* Hero Background Effects */}
           <div className="hero-bg-effects" aria-hidden="true">
             <div className="hero-grid-pattern" />
+            <div className="rx-hero-giant">AEM<span>T</span>ECH</div>
+            <div className="rx-hero-ring rx-ring-a" />
+            <div className="rx-hero-ring rx-ring-b" />
+          </div>
+          <div className="rx-chips" aria-hidden="true">
+            <span className="rx-chip rx-chip-1">Shopify</span>
+            <span className="rx-chip rx-chip-2">Meta Ads</span>
+            <span className="rx-chip rx-chip-3">Branding</span>
+            <span className="rx-chip rx-chip-4">CRO</span>
           </div>
           
           <div className="container hero-grid">
@@ -614,9 +623,11 @@ export default function App() {
               </div>
             </R>
           </div>
+          <div className="rx-scroll-cue" aria-hidden="true"><span>Scroll</span><i /></div>
           <R className="capability-strip">
             <span>Strategy</span><i /><span>Branding</span><i /><span>Content</span><i /><span>Marketing</span><i /><span>Digital</span>
           </R>
+          <div className="rx-hero-marquee" aria-hidden="true"><div className="rx-hero-marquee-track">{Array.from({length:2}).flatMap((_,d)=>['DESIGN THE FUTURE','SHOPIFY','META ADS','BRANDING','CRO','AI CREATIVE'].map((w,i)=><span key={d+'-'+i}>{w}<b>✦</b></span>))}</div></div>
         </section>
 
         {/* ═══ MARQUEE ═══ */}
@@ -1249,6 +1260,7 @@ export default function App() {
             </form>
           </div>
         </div>
+        <div className="rx-footer-giant" aria-hidden="true">AEM<span>T</span>ECH</div>
         <div className="footer-bottom">
           <span>© 2026 AEMTECH. All Rights Reserved.</span>
           <span>Crafted with ♥ by AEMTECH</span>
