@@ -49,7 +49,7 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
-    slug: "sr-global", image: "/images/portfolio/sr-global/logo.png",
+    slug: "sr-global", image: "/images/portfolio/sr-global/brand-sr-global.png",
     name: "S.R Global",
     category: "Luxury Brand Identity",
     mono: "S.R",
@@ -61,7 +61,7 @@ export const PROJECTS: Project[] = [
     deliverables: ["Logo system", "Brochure", "Letterhead", "Brand guidelines"],
   },
   {
-    slug: "byh-world", image: "/images/portfolio/byh-world/logo-black.png",
+    slug: "byh-world", image: "/images/portfolio/byh-world/brand-byh-stationery.png",
     name: "Build Your Home World",
     category: "Complete Brand Identity",
     mono: "B.Y.H",
@@ -73,7 +73,7 @@ export const PROJECTS: Project[] = [
     deliverables: ["Monogram + house icon", "Tri-fold brochure", "Stationery", "Print-ready kit"],
   },
   {
-    slug: "ms-enterprise", image: "/images/portfolio/ms-enterprise/logo.png",
+    slug: "ms-enterprise", image: "/images/portfolio/ms-enterprise/brand-ms-enterprise.png",
     name: "MS Enterprise",
     category: "Minimal Identity",
     mono: "M.S",
@@ -85,7 +85,7 @@ export const PROJECTS: Project[] = [
     deliverables: ["Monogram logo", "Letterhead", "Document templates", "Colour system"],
   },
   {
-    slug: "ms-stationery", image: "/images/portfolio/ms-stationery/logo-badge.png",
+    slug: "ms-stationery", image: "/images/portfolio/ms-stationery/brand-ms-stationery-identity.png",
     name: "MS Stationery",
     category: "Brand + Shopify Store",
     mono: "MS",
