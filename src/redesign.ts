@@ -15,10 +15,11 @@ function initStage(hero: HTMLElement) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   const dense = window.innerWidth > 900;
-  const dpr = Math.min(window.devicePixelRatio || 1, dense ? 1.6 : 1.25);
+  const saveData = (navigator as any).connection?.saveData;
+  const dpr = Math.min(window.devicePixelRatio || 1, dense ? 1.5 : 1.2);
   // fibonacci sphere + lat/long lattice
   const pts: V3[] = [];
-  const N = dense ? 900 : 420;
+  const N = saveData ? 220 : dense ? 680 : window.innerWidth < 560 ? 260 : 400;
   const ga = Math.PI * (3 - Math.sqrt(5));
   for (let i = 0; i < N; i++) {
     const y = 1 - (i / (N - 1)) * 2;
@@ -30,8 +31,8 @@ function initStage(hero: HTMLElement) {
   for (let la = -3; la <= 3; la++) {
     const phi = (la / 4) * (Math.PI / 2);
     const ring: V3[] = [];
-    for (let j = 0; j <= 72; j++) {
-      const th = (j / 72) * Math.PI * 2;
+    for (let j = 0; j <= 56; j++) {
+      const th = (j / 56) * Math.PI * 2;
       ring.push([Math.cos(phi) * Math.cos(th), Math.sin(phi), Math.cos(phi) * Math.sin(th)]);
     }
     rings.push(ring);
@@ -39,8 +40,8 @@ function initStage(hero: HTMLElement) {
   for (let lo = 0; lo < 6; lo++) {
     const th = (lo / 6) * Math.PI;
     const ring: V3[] = [];
-    for (let j = 0; j <= 72; j++) {
-      const phi = (j / 72) * Math.PI * 2;
+    for (let j = 0; j <= 56; j++) {
+      const phi = (j / 56) * Math.PI * 2;
       ring.push([Math.cos(phi) * Math.cos(th), Math.sin(phi), Math.cos(phi) * Math.sin(th)]);
     }
     rings.push(ring);
@@ -73,7 +74,7 @@ function initStage(hero: HTMLElement) {
   let last = performance.now();
   const draw = (now: number) => {
     if (!canvas.isConnected) { ro.disconnect(); io.disconnect(); window.removeEventListener("pointermove", onMove); return; }
-    requestAnimationFrame(draw);
+    if (!reduced()) requestAnimationFrame(draw);
     if (!visible || document.hidden) { last = now; return; }
     const dt = Math.min(50, now - last); last = now;
     if (!reduced()) rot += dt * 0.00013;
@@ -144,7 +145,7 @@ function initCursor() {
     ring.classList.toggle("hot", !!hot);
   }, { passive: true });
   const loop = () => {
-    rx += (x - rx) * 0.16; ry += (y - ry) * 0.16;
+    if (!document.hidden) { rx += (x - rx) * 0.16; ry += (y - ry) * 0.16; }
     ring.style.transform = `translate3d(${rx}px,${ry}px,0) translate(-50%,-50%)`;
     requestAnimationFrame(loop);
   };
@@ -157,7 +158,11 @@ function initPointerFx() {
   if (!fine() || reduced()) return;
   let tiltEl: HTMLElement | null = null;
   let magEl: HTMLElement | null = null;
-  document.addEventListener("pointermove", (e) => {
+  let queued: PointerEvent | null = null;
+  document.addEventListener("pointermove", (ev) => {
+    if (queued) { queued = ev; return; }
+    queued = ev;
+    requestAnimationFrame(() => { const e = queued!; queued = null;
     const t = e.target as HTMLElement;
     const card = t.closest(TILT) as HTMLElement | null;
     if (card !== tiltEl) {
@@ -178,6 +183,7 @@ function initPointerFx() {
       const r = magEl.getBoundingClientRect();
       magEl.style.transform = `translate(${((e.clientX - r.left) / r.width - 0.5) * 10}px,${((e.clientY - r.top) / r.height - 0.5) * 8 - 2}px)`;
     }
+    });
   }, { passive: true });
   document.addEventListener("pointerleave", () => {
     if (tiltEl) { tiltEl.style.transform = ""; tiltEl.classList.remove("rx-tilting"); tiltEl = null; }
@@ -186,7 +192,12 @@ function initPointerFx() {
 }
 
 /* ---------- 4. Section numbers, stagger, parallax, process progress ---------- */
+let parEls: HTMLElement[] = [];
 function decorate() {
+  parEls = [...document.querySelectorAll<HTMLElement>(".pcp-visual-img img,.fp-image,.pf-visual,.blog-card-top img,.page-hero")];
+  document.querySelectorAll<HTMLImageElement>("img:not([loading])").forEach((img) => {
+    if (!img.closest(".hero")) { img.loading = "lazy"; img.decoding = "async"; }
+  });
   document.querySelectorAll<HTMLElement>("main section, .page-wrapper section").forEach((sec, i) => {
     if (!sec.dataset.rxNum && sec.querySelector("h2")) sec.dataset.rxNum = String(i + 1).padStart(2, "0");
   });
@@ -203,7 +214,7 @@ function initScrollFx() {
     requestAnimationFrame(() => {
       ticking = false;
       const vh = innerHeight;
-      document.querySelectorAll<HTMLElement>(".pcp-visual-img img,.fp-image,.pf-visual,.blog-card-top img,.page-hero").forEach((el) => {
+      parEls.forEach((el) => {
         const r = el.getBoundingClientRect();
         if (r.bottom < 0 || r.top > vh) return;
         const p = (r.top + r.height / 2 - vh / 2) / vh;
@@ -236,5 +247,5 @@ boot();
 let pending = false;
 new MutationObserver(() => {
   if (pending) return; pending = true;
-  requestAnimationFrame(() => { pending = false; boot(); });
+  setTimeout(() => { pending = false; boot(); }, 140);
 }).observe(document.body, { childList: true, subtree: true });

@@ -288,3 +288,69 @@ section>*{position:relative;z-index:1}
 }
 
 @media(max-width:920px){.scp-icon{width:52px;height:52px;border-radius:16px;font-size:26px!important}}
+
+/* ═══ RESPONSIVE AUDIT FIXES 2026-12-26 ═══ */
+html,body{overflow-x:clip;max-width:100%}
+img,video,canvas,svg{max-width:100%}
+table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+input,textarea,select{font-size:16px}
+.cs-field input,.cs-field textarea,.newsletter input{min-height:50px}
+.announcement-close{width:44px;height:44px;display:grid;place-items:center}
+.logo{min-height:44px;display:inline-flex;align-items:center}
+.footer-grid a{display:inline-flex;align-items:center;min-height:40px;padding-block:4px}
+.blog-grid{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+@media(max-width:1180px){
+  .navbar{padding-left:20px}
+  .nav-links{gap:22px}
+  .nav-links a{font-size:13.5px}
+  .logo>span{font-size:27px}
+  .rx-chip-3,.rx-chip-4{display:none}
+}
+@media(max-width:920px){
+  .nav-links a,.nav-panel a{display:flex;align-items:center;min-height:48px;width:100%}
+  .wa-float{width:52px;height:52px;padding:0!important;display:grid;place-items:center;left:14px;bottom:calc(14px + env(safe-area-inset-bottom))}
+  .scroll-top-premium{right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}
+  .pf-visual{min-height:240px}
+  .portfolio-grid-premium{margin-inline:-18px;padding-inline:18px;scroll-padding-inline:18px}
+  .portfolio-card-premium{min-height:0}
+  section[data-rx-num]::before{font-size:96px;top:26px;right:0}
+}
+@media(max-width:640px){
+  .announcement-content span:nth-child(2){display:none}
+  .announcement-premium{padding-right:52px}
+  .announcement-cta{min-height:44px;display:inline-flex;align-items:center}
+  .hero h1{font-size:clamp(42px,12.8vw,58px)!important}
+  .hero-brand{letter-spacing:.42em!important}
+  .hero-stats{max-width:100%}
+  .hero-stat{padding:16px 10px}
+  .hero-stat strong{font-size:26px!important}
+  .hero-stat>span{font-size:9px;letter-spacing:.1em;line-height:1.5}
+  .services-grid-premium>.reveal{position:relative;top:auto!important}
+  .service-card-hit{grid-template-columns:46px 1fr;gap:14px;padding:24px 20px!important}
+  .scp-icon{width:46px;height:46px;border-radius:14px;font-size:22px!important;grid-row:1}
+  .service-card-premium h3{font-size:25px!important;align-self:center}
+  .service-card-premium p{grid-column:1/-1;margin-top:2px}
+  .scp-footer{grid-column:1/-1;flex-wrap:wrap;gap:10px}
+  .why-card-premium{min-height:0;padding:30px 24px!important}
+  .process-step{grid-template-columns:46px 1fr;gap:14px}
+  .ps-number{width:46px;height:46px}
+  .process-line{left:22px}
+  .ps-card{padding:24px 20px!important}
+  .fp-image{height:400px}
+  .rx-footer-giant{font-size:14.2vw}
+  .final-cta-premium{padding:84px 0!important}
+  .fcp-actions .btn{width:100%;justify-content:center}
+  .quick-cta-band{padding:56px 0}
+  .stats-row{display:grid;grid-template-columns:1fr 1fr;gap:28px 12px}
+  .center-head{margin-bottom:44px!important}
+  h2{font-size:clamp(34px,10.5vw,46px)!important}
+}
+@media(max-width:360px){
+  .container{width:calc(100% - 28px)}
+  .navbar{padding:10px 10px 10px 16px}
+  .logo>span{font-size:24px}
+  .hero-badge{font-size:12px;padding:8px 14px}
+  .hero-actions .btn{padding:17px 20px!important;font-size:15px}
+  .rx-chip-3{display:none}
+  .hero-stat strong{font-size:22px!important}
+}
