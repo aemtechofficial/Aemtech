@@ -202,3 +202,22 @@ h1,
 h2 {
   text-shadow: 0 2px 24px rgba(0, 0, 0, 0.85);
 }
+
+/* Accessibility + responsive polish */
+:focus-visible {
+  outline: 2px solid #f5c542;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+/* Small muted text needs stronger contrast on black */
+.text-zinc-500 { color: #a8a8b3; }
+.text-zinc-600 { color: #9a9aa5; }
+@media (max-width: 640px) {
+  .marquee-track { animation-duration: 26s; }
+}
+@keyframes loaderOut {
+  to { opacity: 0; visibility: hidden; transform: scale(1.06); }
+}
+.loader-auto-out {
+  animation: loaderOut 0.5s ease 1.1s forwards;
+}
