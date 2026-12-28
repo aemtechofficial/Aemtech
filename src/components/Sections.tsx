@@ -240,7 +240,7 @@ export function Services() {
                 <div className="text-xs font-bold tracking-[0.2em] uppercase">Not sure where to start?</div>
                 <div>
                   <h3 className="text-2xl leading-tight font-extrabold">Let's scope it in plain language.</h3>
-                  <button onClick={() => go("contact")} className="mt-4 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-gold">
+                  <button onClick={() => go("contact")} className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-gold">
                     Talk to us <ArrowRight className="h-4 w-4" />
                   </button>
                 </div>
@@ -327,7 +327,7 @@ export function Work() {
                     onClick={() => pick(i)}
                     onMouseEnter={() => pick(i)}
                     className={cn(
-                      "rounded-full border px-4 py-2 text-sm font-medium transition-all",
+                      "min-h-11 rounded-full border px-4 py-2 text-sm font-medium transition-all",
                       a === i ? "border-gold bg-gold text-ink shadow-[0_0_30px_-4px_rgba(245,197,66,0.7)]" : "border-white/15 bg-black/40 text-zinc-300 hover:border-gold/60",
                     )}
                   >
@@ -358,8 +358,8 @@ export function Work() {
                       {String(a + 1).padStart(2, "0")} / {String(PROJECTS.length).padStart(2, "0")}
                     </div>
                     <span className="flex items-center gap-5">
-                      <a href={`/case-studies/${p.slug}`} className="inline-flex items-center gap-1.5 text-sm font-semibold text-white hover:text-gold">Case study <ArrowUpRight className="h-4 w-4" /></a>
-                      <button onClick={() => pick((a + 1) % PROJECTS.length)} className="inline-flex items-center gap-2 text-sm font-semibold text-gold hover:gap-3">
+                      <a href={`/case-studies/${p.slug}`} className="inline-flex min-h-11 items-center gap-1.5 py-2 text-sm font-semibold text-white hover:text-gold">Case study <ArrowUpRight className="h-4 w-4" /></a>
+                      <button onClick={() => pick((a + 1) % PROJECTS.length)} className="inline-flex min-h-11 items-center gap-2 py-2 text-sm font-semibold text-gold hover:gap-3">
                         Next project <ArrowRight className="h-4 w-4 transition-all" />
                       </button>
                     </span>
@@ -512,7 +512,7 @@ export function Contact() {
     { Icon: Clock, k: "Based in", v: BRAND.hours, href: undefined },
   ];
   const field =
-    "w-full rounded-xl border border-white/10 bg-black/50 px-4 py-3 text-sm text-white outline-none transition-all placeholder:text-zinc-600 focus:border-gold focus:shadow-[0_0_0_3px_rgba(245,197,66,0.15)]";
+    "min-h-12 w-full rounded-xl border border-white/10 bg-black/50 px-4 py-3 text-base text-white sm:text-sm outline-none transition-all placeholder:text-zinc-600 focus:border-gold focus:shadow-[0_0_0_3px_rgba(245,197,66,0.15)]";
 
   return (
     <section className="relative pt-28 pb-16" id="contact-inner">
@@ -562,23 +562,23 @@ export function Contact() {
                   <div className="text-sm font-semibold">Available for new projects</div>
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <input required value={form.name} onChange={set("name")} placeholder="Your name" className={field} />
-                  <input required type="email" value={form.email} onChange={set("email")} placeholder="Email address" className={field} />
+                  <div><label htmlFor="contact-name" className="sr-only">Your name</label><input id="contact-name" name="name" autoComplete="name" required value={form.name} onChange={set("name")} placeholder="Your name" className={field} /></div>
+                  <div><label htmlFor="contact-email" className="sr-only">Email address</label><input id="contact-email" name="email" autoComplete="email" required type="email" value={form.email} onChange={set("email")} placeholder="Email address" className={field} /></div>
                 </div>
-                <select value={form.service} onChange={set("service")} className={field}>
+                <div><label htmlFor="contact-service" className="sr-only">Service you need</label><select id="contact-service" name="service" value={form.service} onChange={set("service")} className={field}>
                   {SERVICES.map((s) => (
                     <option key={s.title} className="bg-zinc-900">
                       {s.title}
                     </option>
                   ))}
-                </select>
-                <textarea required rows={5} value={form.message} onChange={set("message")} placeholder="Tell us about your brand, goals and timeline…" className={field} />
+                </select></div>
+                <div><label htmlFor="contact-message" className="sr-only">Tell us about your project</label><textarea id="contact-message" name="message" required rows={5} value={form.message} onChange={set("message")} placeholder="Tell us about your brand, goals and timeline…" className={field} /></div>
                 <button type="submit" className="btn-gold inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 py-4 text-sm">
                   {sent ? "Opening WhatsApp…" : "Send via WhatsApp"} <Send className="h-4 w-4" />
                 </button>
                 <p className="text-center text-xs text-zinc-500">
                   Prefer email?{" "}
-                  <a className="text-gold underline-offset-4 hover:underline" href={`mailto:${BRAND.email}?subject=${encodeURIComponent("New project enquiry")}`}>
+                  <a className="inline-flex min-h-11 items-center text-gold underline-offset-4 hover:underline" href={`mailto:${BRAND.email}?subject=${encodeURIComponent("New project enquiry")}`}>
                     {BRAND.email}
                   </a>
                 </p>
@@ -601,7 +601,7 @@ export function Founder() {
         <div className="grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr]">
           <Reveal>
             <Tilt className="glass-dark relative overflow-hidden rounded-3xl" max={6}>
-              <img src="/images/founder.webp" alt="Fawaz Faisal, Founder and Creative Director at AEMTECH" loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover" />
+              <img src="/images/founder.webp" alt="Fawaz Faisal, Founder and Creative Director at AEMTECH" width={1200} height={1500} loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover" />
               <div className="absolute right-4 bottom-4 left-4 flex items-center justify-between rounded-2xl bg-black/70 px-5 py-4 backdrop-blur-md">
                 <div><div className="font-bold">Fawaz Faisal</div><div className="text-xs text-gold">Founder &amp; Creative Director · Karachi</div></div>
                 <div className="text-right"><div className="gold-text text-2xl font-extrabold">3+</div><div className="text-[10px] text-zinc-400">Years experience</div></div>
@@ -641,13 +641,13 @@ export function Footer() {
               A premium creative and marketing agency helping ambitious brands grow through strategy, identity, content, campaigns and digital experiences.
             </p>
             <div className="mt-5 flex gap-3">
-              <a href={BRAND.instagram} target="_blank" rel="noreferrer" aria-label="Instagram" className="grid h-10 w-10 place-items-center rounded-full border border-white/15 transition-colors hover:border-gold hover:text-gold">
+              <a href={BRAND.instagram} target="_blank" rel="noreferrer" aria-label="Instagram" className="grid h-11 w-11 place-items-center rounded-full border border-white/15 transition-colors hover:border-gold hover:text-gold">
                 <InstagramIcon className="h-4 w-4" />
               </a>
-              <a href={`https://wa.me/${BRAND.phoneRaw}`} target="_blank" rel="noreferrer" aria-label="WhatsApp" className="grid h-10 w-10 place-items-center rounded-full border border-white/15 transition-colors hover:border-gold hover:text-gold">
+              <a href={`https://wa.me/${BRAND.phoneRaw}`} target="_blank" rel="noreferrer" aria-label="WhatsApp" className="grid h-11 w-11 place-items-center rounded-full border border-white/15 transition-colors hover:border-gold hover:text-gold">
                 <WhatsAppIcon className="h-4 w-4" />
               </a>
-              <a href={`mailto:${BRAND.email}`} aria-label="Email" className="grid h-10 w-10 place-items-center rounded-full border border-white/15 transition-colors hover:border-gold hover:text-gold">
+              <a href={`mailto:${BRAND.email}`} aria-label="Email" className="grid h-11 w-11 place-items-center rounded-full border border-white/15 transition-colors hover:border-gold hover:text-gold">
                 <Mail className="h-4 w-4" />
               </a>
             </div>
@@ -657,7 +657,7 @@ export function Footer() {
             <ul className="space-y-2 text-sm text-zinc-400">
               {NAV.map((n) => (
                 <li key={n.id}>
-                  <button onClick={() => go(n.id)} className="transition-colors hover:text-white">
+                  <button onClick={() => go(n.id)} className="inline-flex min-h-11 items-center transition-colors hover:text-white">
                     {n.label}
                   </button>
                 </li>
@@ -668,7 +668,7 @@ export function Footer() {
             <div className="mb-4 text-xs font-semibold tracking-[0.2em] text-gold uppercase">Services</div>
             <ul className="space-y-2 text-sm text-zinc-400">
               {SERVICES.slice(0, 6).map((s) => (
-                <li key={s.title}><a href={`/services/${s.slug}`} className="transition-colors hover:text-white">{s.title}</a></li>
+                <li key={s.title}><a href={`/services/${s.slug}`} className="inline-flex min-h-11 items-center transition-colors hover:text-white">{s.title}</a></li>
               ))}
             </ul>
           </div>

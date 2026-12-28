@@ -156,12 +156,14 @@ export function SectionHead({
   accent,
   desc,
   center,
+  as: Heading = "h2",
 }: {
   eyebrow: string;
   title: string;
   accent: string;
   desc?: string;
   center?: boolean;
+  as?: "h1" | "h2";
 }) {
   return (
     <Reveal className={cn("mb-14 max-w-3xl", center && "mx-auto text-center")}>
@@ -173,9 +175,9 @@ export function SectionHead({
         <span className="h-1.5 w-1.5 rounded-full bg-gold" />
         {eyebrow}
       </div>
-      <h2 className="text-4xl leading-[1.08] font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
+      <Heading className="text-4xl leading-[1.08] font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
         {title} <span className="gold-text">{accent}</span>
-      </h2>
+      </Heading>
       {desc && <p className="mt-5 text-base leading-relaxed text-zinc-400 sm:text-lg">{desc}</p>}
     </Reveal>
   );

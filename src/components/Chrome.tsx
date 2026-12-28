@@ -36,7 +36,7 @@ export function go(id: string) {
 
 export function Logo({ className }: { className?: string }) {
   return (
-    <button onClick={() => go("/")}  className={cn("group flex items-center gap-2.5", className)} aria-label="AEMTECH home">
+    <button onClick={() => go("/")}  className={cn("group flex min-h-11 items-center gap-2.5", className)} aria-label="AEMTECH home">
       <span className="relative grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-gold-soft via-gold to-gold-deep text-[15px] font-extrabold text-ink shadow-[0_0_30px_-4px_rgba(245,197,66,0.8)] transition-transform duration-500 group-hover:rotate-[360deg]">
         A
       </span>
@@ -86,7 +86,7 @@ export function Nav() {
                 key={n.id}
                 onClick={() => go(n.id)}
                 className={cn(
-                  "relative rounded-full px-4 py-2 text-sm font-medium transition-colors",
+                  "relative inline-flex min-h-11 items-center rounded-full px-4 py-2 text-sm font-medium transition-colors",
                   active === n.id ? "text-gold" : "text-zinc-300 hover:text-white",
                 )}
               >
@@ -98,14 +98,14 @@ export function Nav() {
           <div className="flex items-center gap-3">
             <button
               onClick={() => go("/contact")}
-              className="btn-gold hidden items-center gap-1.5 rounded-full px-5 py-2.5 text-sm sm:inline-flex"
+              className="btn-gold hidden min-h-11 items-center gap-1.5 rounded-full px-5 py-2.5 text-sm sm:inline-flex"
             >
               Start a project <ArrowUpRight className="h-4 w-4" />
             </button>
             <button
               className="grid h-11 w-11 place-items-center rounded-xl border border-white/15 lg:hidden"
               onClick={() => setOpen((o) => !o)}
-              aria-label="Toggle menu"
+              aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -220,7 +220,7 @@ export function Loader({ done }: { done: boolean }) {
     const t0 = performance.now();
     let raf = 0;
     const run = (t: number) => {
-      const p = Math.min(1, (t - t0) / 1600);
+      const p = Math.min(1, (t - t0) / 700);
       setN(Math.round(p * 100));
       if (p < 1) raf = requestAnimationFrame(run);
     };
@@ -230,7 +230,7 @@ export function Loader({ done }: { done: boolean }) {
   return (
     <div
       className={cn(
-        "fixed inset-0 z-[100] grid place-items-center bg-ink transition-all duration-1000",
+        "loader-auto-out fixed inset-0 z-[100] grid place-items-center bg-ink transition-all duration-500",
         done ? "pointer-events-none scale-110 opacity-0" : "opacity-100",
       )}
     >
