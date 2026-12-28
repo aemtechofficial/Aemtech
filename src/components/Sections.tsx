@@ -264,8 +264,36 @@ function MonoCard({ i, className }: { i: number; className?: string }) {
       {[1, 2, 3, 4].map((r) => (
         <span key={r} className="absolute rounded-full border" style={{ width: r * 90, height: r * 90, borderColor: `${p.accent}33` }} />
       ))}
-      {p.image ? (
-        <img src={p.image} alt={`${p.name} project`} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+      {p.logo ? (
+        p.logoCrop ? (
+          <span
+            className="relative block w-[min(56%,380px)] overflow-hidden"
+            style={{ aspectRatio: `${p.logoCrop[2] * 16} / ${p.logoCrop[3] * 9}`, filter: `drop-shadow(0 0 34px ${p.accent}66)`, mixBlendMode: "screen" }}
+          >
+            <img
+              src={p.logo}
+              alt={`${p.name} logo`}
+              loading="lazy"
+              decoding="async"
+              className="absolute max-w-none"
+              style={{
+                maxWidth: "none",
+                width: `${100 / p.logoCrop[2]}%`,
+                left: `${(-p.logoCrop[0] / p.logoCrop[2]) * 100}%`,
+                top: `${(-p.logoCrop[1] / p.logoCrop[3]) * 100}%`,
+              }}
+            />
+          </span>
+        ) : (
+          <img
+            src={p.logo}
+            alt={`${p.name} logo`}
+            loading="lazy"
+            decoding="async"
+            className="relative max-h-[72%] w-[min(72%,460px)] object-contain"
+            style={{ filter: `drop-shadow(0 0 34px ${p.accent}66)` }}
+          />
+        )
       ) : (
         <span className="relative text-6xl font-extrabold" style={{ color: p.fg, textShadow: `0 0 40px ${p.accent}` }}>{p.mono}</span>
       )}
