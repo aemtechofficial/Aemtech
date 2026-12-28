@@ -19,10 +19,10 @@ export default function Scene() {
   return (
     <div className="fixed inset-0 z-0" aria-hidden="true">
       <Canvas
-        dpr={mobile ? [1, 1.25] : [1, 1.75]}
+        dpr={mobile ? [1, 1.15] : [1, 1.5]}
         frameloop={frameloop}
         camera={{ position: [0, 0, 9], fov: 50, near: 0.1, far: 200 }}
-        gl={{ antialias: true, powerPreference: "high-performance", toneMapping: THREE.ACESFilmicToneMapping }}
+        gl={{ antialias: !mobile, powerPreference: "high-performance", toneMapping: THREE.ACESFilmicToneMapping }}
       >
         <color attach="background" args={["#050505"]} />
         <fog attach="fog" args={["#050505", 16, 78]} />
